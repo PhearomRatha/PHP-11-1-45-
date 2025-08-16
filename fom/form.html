@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="text" id="password" placeholder="Enter your password">
+    <button type="submit"  id="save" onclick="save()">save</button>
+    <button id="show" onclick="show()">show</button>
+    <p id="display"></p>
+    <p id="showname"></p>
+
+    <script>
+
+        function save(){
+            name = document.getElementById("name").value;
+            password = document.getElementById("password").value;
+            // localStorage 
+            localStorage.setItem("name", name);
+            localStorage.setItem("password", password);
+            //sessionStorage
+            sessionStorage.setItem("name", name);
+            sessionStorage.setItem("password", password);
+            // cookie
+            document.cookie = "name=" + name + "; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/";
+
+
+        }
+        function show(){
+            name = localStorage.getItem("name");
+            psw = localStorage.getItem("password");
+            n = sessionStorage.getItem("name");
+            psw = sessionStorage.getItem("password");
+
+
+            document.getElementById("display").innerHTML=name;
+            document.getElementById("showname").innerHTML=psw;
+
+            // Display cookie
+            let cookies = document.cookie.split(';');
+            let cookieDisplay = '';
+            for (let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i].trim();
+                if (cookie.startsWith('name=')) {
+                    cookieDisplay += 'Cookie Name: ' + cookie + '<br>';
+                }
+            }
+            document.getElementById("showname").innerHTML += '<br>' + cookieDisplay;
+
+
+
+        }
+
+    </script>
+    
+</body>
+</html>
